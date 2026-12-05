@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Sales Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>E-commerce Sales Analytics</h1>
+          <div class="sub">Business performance overview · Order-item dataset · Interactive report</div>
+        </div>
+        <div class="tag">DATA ANALYST PROJECT</div>
+      </header>
+      <section class="filters">
+        <div>
+          <label for="month">Order month</label>
+          <select id="month">
+            <option value="">All months</option>
+          </select>
+        </div>
+        <div>
+          <label for="region">Customer region</label>
+          <select id="region">
+            <option value="">All regions</option>
+          </select>
+        </div>
+        <div>
+          <label for="category">Product category</label>
+          <select id="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div>
+          <label for="payment">Payment method</label>
+          <select id="payment">
+            <option value="">All methods</option>
+          </select>
+        </div>
+        <button id="reset">Reset filters</button>
+      </section>
+      <section class="kpis">
+        <div class="card">
+          <div class="k-label">Delivered sales</div>
+          <div class="k-value" id="sales">$0</div>
+          <div class="k-note">Sum of delivered line sales</div>
+        </div>
+        <div class="card">
+          <div class="k-label">Total orders</div>
+          <div class="k-value" id="orders">0</div>
+          <div class="k-note">Distinct order IDs in selection</div>
+        </div>
+        <div class="card">
+          <div class="k-label">Average rating</div>
+          <div class="k-value" id="rating">—</div>
+          <div class="k-note">One score per reviewed order</div>
+        </div>
+        <div class="card">
+          <div class="k-label">Late delivery rate</div>
+          <div class="k-value" id="late">—</div>
+          <div class="k-note">Delivered orders with both dates</div>
+        </div>
+        <div class="card">
+          <div class="k-label">Cancellation rate</div>
+          <div class="k-value" id="cancel">—</div>
+          <div class="k-note">Cancelled / all distinct orders</div>
+        </div>
+      </section>
+      <section class="grid">
+        <div class="card chart-card">
+          <div class="chart-title">Monthly delivered sales</div>
+          <div class="chart-sub">Sales by order month (USD)</div>
+          <canvas id="monthly">
+          </canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-title">Sales by product category</div>
+          <div class="chart-sub">Delivered sales (USD)</div>
+          <canvas id="categoryChart">
+          </canvas>
+        </div>
+      </section>
+      <section class="grid equal">
+        <div class="card chart-card">
+          <div class="chart-title">Sales by customer region</div>
+          <div class="chart-sub">Delivered sales (USD)</div>
+          <canvas id="regionChart">
+          </canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-title">Order status distribution</div>
+          <div class="chart-sub">Distinct orders</div>
+          <canvas id="statusChart">
+          </canvas>
+        </div>
+      </section>
+      <section class="grid equal">
+        <div class="card chart-card">
+          <div class="chart-title">Sales by payment method</div>
+          <div class="chart-sub">Delivered sales (USD)</div>
+          <canvas id="paymentChart">
+          </canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-title">Delivered orders by delivery partner</div>
+          <div class="chart-sub">Distinct delivered orders</div>
+          <canvas id="partnerChart">
+          </canvas>
+        </div>
+      </section>
+      <section class="card">
+        <div class="chart-title">Key business observations</div>
+        <div class="insights" id="insights">
+        </div>
+      </section>
+      <div class="foot">Source: Ecommerce_Cleaned_Data.csv (4,975 order-item records). Sales charts include Delivered orders only. Order counts are distinct order IDs. Review score and delivery metrics are calculated at order level to avoid double-counting multi-item orders. Category and payment labels are grouped case-insensitively. This HTML report is a browser dashboard, not a Power BI .pbix file.</div>
+    </div>
+    <script src="script.js">
+    </script>
+  </body>
+</html>
